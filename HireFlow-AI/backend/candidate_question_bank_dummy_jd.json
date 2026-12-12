@@ -1,0 +1,225 @@
+{
+  "job_title": "Junior AI/ML Engineer",
+  "project_understanding": "The candidate should be familiar with a FastAPI backend that performs leaf disease detection using OpenCV preprocessing, YOLO segmentation and classification models, and a React/Vite frontend that uploads images/video, streams live webcam or drone video, receives detection results via REST and WebSocket, and generates PDF reports. The system includes modules such as detector.py, live_session_advanced.py, video_detector.py, and routers for image, video, live, and drone endpoints. Key constants like FRAME_SKIP, MIN_VOTE_THRESHOLD, and allowed image types are defined in the codebase.",
+  "job_alignment_summary": "The role requires Python, machine learning, deep learning, OpenCV, YOLO, FastAPI, REST APIs, model evaluation, and Git. The project demonstrates practical use of all these skills, plus additional technologies (React, Tailwind, WebSocket) that are good-to-have. The questions assess both foundational knowledge and the ability to work with the existing architecture.",
+  "questions": [
+    {
+      "question_id": "Q1",
+      "category": "job_skill",
+      "difficulty": "foundational",
+      "question": "Explain the typical steps you would take to preprocess an image before feeding it to a YOLO model for object detection.",
+      "intent": "Assess understanding of image preprocessing relevant to the job description.",
+      "expected_answer": "Resize to model input size, convert color space if needed, apply contrast enhancement (e.g., CLAHE), normalize pixel values, and optionally augment or pad the image.",
+      "evaluation_rubric": [
+        "Mentions resizing to expected dimensions",
+        "Describes color conversion or contrast enhancement",
+        "Includes normalization/scaling of pixel values",
+        "Notes optional augmentation or padding"
+      ],
+      "follow_up_questions": [
+        "Why might CLAHE be useful for leaf disease images?",
+        "How would you handle varying lighting conditions in field images?"
+      ],
+      "job_skills_tested": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "OpenCV",
+        "YOLO"
+      ],
+      "evidence_basis": "job_description",
+      "source_evidence": []
+    },
+    {
+      "question_id": "Q2",
+      "category": "job_skill",
+      "difficulty": "intermediate",
+      "question": "What metrics would you use to evaluate the performance of the leaf disease detection system, and how would you compute them using the model outputs?",
+      "intent": "Check knowledge of model evaluation as required by the role.",
+      "expected_answer": "Use precision, recall, mAP for object detection; compute per‑class IoU, confusion matrix for classification; aggregate severity accuracy and recommendation correctness.",
+      "evaluation_rubric": [
+        "Mentions precision/recall and mAP for detection",
+        "References IoU calculation",
+        "Includes classification metrics (confusion matrix, accuracy)",
+        "Considers severity/recommendation evaluation"
+      ],
+      "follow_up_questions": [
+        "How would you incorporate confidence thresholds into the evaluation?",
+        "What challenges arise when evaluating severity thresholds that are hard‑coded?"
+      ],
+      "job_skills_tested": [
+        "Machine Learning",
+        "Deep Learning",
+        "Model Evaluation"
+      ],
+      "evidence_basis": "job_description",
+      "source_evidence": []
+    },
+    {
+      "question_id": "Q3",
+      "category": "project_architecture",
+      "difficulty": "intermediate",
+      "question": "Describe how the FastAPI backend processes a video upload request from the frontend, referencing the relevant modules and data flow.",
+      "intent": "Evaluate understanding of the project's video detection pipeline.",
+      "expected_answer": "The video file is received via the video_router, saved to a temporary file, processed by video_detector.py which uses FRAME_SKIP to sample frames, each frame is passed to detect_image (core.detector) after OpenCV preprocessing, results are aggregated in LiveSessionAdvanced, and a summary JSON is returned.",
+      "evaluation_rubric": [
+        "Identifies video_router handling the upload",
+        "Mentions FRAME_SKIP constant from video_detector.py",
+        "Describes per‑frame processing via detect_image",
+        "Explains aggregation in LiveSessionAdvanced",
+        "Notes JSON response structure"
+      ],
+      "follow_up_questions": [
+        "What would be the impact of changing FRAME_SKIP to 1?",
+        "How could you add real‑time progress feedback to the frontend?"
+      ],
+      "job_skills_tested": [
+        "FastAPI",
+        "REST APIs",
+        "OpenCV",
+        "Python"
+      ],
+      "evidence_basis": "project_analysis",
+      "source_evidence": []
+    },
+    {
+      "question_id": "Q4",
+      "category": "project_architecture",
+      "difficulty": "advanced",
+      "question": "Explain how the system delivers real‑time detection results to the React frontend during a live webcam session.",
+      "intent": "Assess knowledge of real‑time communication in the project.",
+      "expected_answer": "The frontend captures frames and POSTs them to /live/frame; the backend updates a LiveSession instance, pushes status updates via WebSocket stored in WS_CLIENTS, and the frontend receives these messages to update UI components such as confidence bars and disease labels.",
+      "evaluation_rubric": [
+        "Mentions /live/frame endpoint",
+        "Describes LiveSession state updates",
+        "References WS_CLIENTS mapping and WebSocket pushes",
+        "Connects received messages to UI updates"
+      ],
+      "follow_up_questions": [
+        "How would you handle network latency affecting frame ordering?",
+        "What security considerations are needed for the WebSocket connection?"
+      ],
+      "job_skills_tested": [
+        "FastAPI",
+        "WebSocket",
+        "React",
+        "REST APIs"
+      ],
+      "evidence_basis": "project_analysis",
+      "source_evidence": []
+    },
+    {
+      "question_id": "Q5",
+      "category": "code_evidence",
+      "difficulty": "foundational",
+      "question": "In `backend/core/detector.py`, how are contours extracted from the segmentation mask? Cite the exact code line.",
+      "intent": "Verify candidate can read and explain verified code.",
+      "expected_answer": "The code calls `cv2.findContours(mask_resized, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)` and stores the result in `contours, _`.",
+      "evaluation_rubric": [
+        "Quotes the exact line with cv2.findContours",
+        "Explains purpose of RETR_EXTERNAL and CHAIN_APPROX_SIMPLE",
+        "Mentions that contours are stored in the variable `contours`"
+      ],
+      "follow_up_questions": [
+        "Why might external contours be sufficient for leaf disease masks?",
+        "What would change if you used `cv2.RETR_TREE` instead?"
+      ],
+      "job_skills_tested": [
+        "OpenCV",
+        "Python"
+      ],
+      "evidence_basis": "verified_code",
+      "source_evidence": [
+        {
+          "file": "backend/core/detector.py",
+          "claim": "extracts contours from resized mask",
+          "quote": "contours, _ = cv2.findContours(\n            mask_resized, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE\n        )"
+        }
+      ]
+    },
+    {
+      "question_id": "Q6",
+      "category": "code_evidence",
+      "difficulty": "intermediate",
+      "question": "What constant defines the minimum number of votes required for a detection to be considered reliable in `backend/core/live_session_advanced.py`?",
+      "intent": "Check candidate’s ability to locate configuration constants.",
+      "expected_answer": "The constant `MIN_VOTE_THRESHOLD` is set to 1.",
+      "evaluation_rubric": [
+        "Identifies `MIN_VOTE_THRESHOLD` constant",
+        "States its value is 1",
+        "References the file path correctly"
+      ],
+      "follow_up_questions": [
+        "What are the implications of lowering this threshold to 0?",
+        "How could you make this threshold configurable per model?"
+      ],
+      "job_skills_tested": [
+        "Python"
+      ],
+      "evidence_basis": "verified_code",
+      "source_evidence": [
+        {
+          "file": "backend/core/live_session_advanced.py",
+          "claim": "Defines minimum vote threshold and average confidence constants",
+          "quote": "MIN_VOTE_THRESHOLD = 1"
+        }
+      ]
+    },
+    {
+      "question_id": "Q7",
+      "category": "problem_solving",
+      "difficulty": "advanced",
+      "question": "The current implementation uses a hard‑coded severity threshold of 40, 15, and 1 percent infected leaf area. Propose a more flexible design that allows thresholds to be updated without code changes.",
+      "intent": "Assess ability to improve maintainability and configurability.",
+      "expected_answer": "Store thresholds in a configuration file (e.g., JSON/YAML) or database, load them at startup, and reference them in the severity calculation logic; optionally expose an admin API to modify them at runtime.",
+      "evaluation_rubric": [
+        "Suggests external configuration storage",
+        "Describes loading mechanism at runtime",
+        "Mentions impact on severity calculation code",
+        "Considers validation and fallback defaults"
+      ],
+      "follow_up_questions": [
+        "How would you test that new thresholds are applied correctly?",
+        "What security measures would you add if thresholds are editable via an API?"
+      ],
+      "job_skills_tested": [
+        "Python",
+        "FastAPI",
+        "Model Evaluation"
+      ],
+      "evidence_basis": "project_analysis",
+      "source_evidence": []
+    },
+    {
+      "question_id": "Q8",
+      "category": "problem_solving",
+      "difficulty": "intermediate",
+      "question": "Given the `FRAME_SKIP` constant in `backend/core/video_detector.py` is set to 5, what trade‑offs are involved in changing it to 2, and how would you measure the impact?",
+      "intent": "Evaluate understanding of performance vs. accuracy trade‑offs in video processing.",
+      "expected_answer": "Reducing FRAME_SKIP to 2 processes more frames, increasing detection accuracy but also CPU/GPU load and latency; impact can be measured by benchmarking processing time per video, GPU utilization, and comparing detection metrics (precision/recall) between settings.",
+      "evaluation_rubric": [
+        "Identifies increased computational load",
+        "Notes potential accuracy improvement",
+        "Suggests concrete metrics for measurement (time, utilization, detection scores)",
+        "Mentions need for benchmarking"
+      ],
+      "follow_up_questions": [
+        "What could be a dynamic strategy to adjust FRAME_SKIP based on system load?",
+        "How might you parallelize frame processing to mitigate the added cost?"
+      ],
+      "job_skills_tested": [
+        "Python",
+        "OpenCV",
+        "Performance Optimization"
+      ],
+      "evidence_basis": "verified_code",
+      "source_evidence": [
+        {
+          "file": "backend/core/video_detector.py",
+          "claim": "FRAME_SKIP defines the sampling interval",
+          "quote": "FRAME_SKIP  = 5       # Process 1 out of every N frames"
+        }
+      ]
+    }
+  ]
+}
